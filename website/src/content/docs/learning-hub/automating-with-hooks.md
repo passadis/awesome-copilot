@@ -610,6 +610,8 @@ You can also reference these paths as template variables in your hook configurat
 
 This is useful for plugins that bundle scripts or data files alongside their hooks, since `{{plugin_data_dir}}` always points to the correct installed location regardless of where the plugin is installed.
 
+Command hooks can also locate scripts stored next to their hook file through the `COPILOT_HOOK_DIR` environment variable (v1.0.118+). It is available even when the global `env` setting defines a variable with the same name.
+
 ## Writing Hook Scripts
 
 For complex logic, use bundled scripts instead of inline bash commands:

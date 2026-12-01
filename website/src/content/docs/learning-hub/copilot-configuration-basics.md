@@ -880,6 +880,14 @@ copilot --config-dir ~/.my-copilot-config
 
 Set `COPILOT_HOME` in your shell profile to use a custom config directory across all sessions. This is especially useful when running multiple Copilot configurations for different projects or teams.
 
+To prevent the CLI runtime from launching child processes (including shell commands and Git), set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting Copilot CLI (v1.0.118+):
+
+```bash
+COPILOT_ALLOW_PROCESS_SPAWN=0 copilot
+```
+
+The CLI transcript is also concise by default (v1.0.118+): each run of tool calls folds into one row. Press **Ctrl+O** to step through collapsed, grouped, and detailed views, or set a default with `/settings timelineExpansion`.
+
 ### Shell Completion
 
 The `copilot completion` subcommand generates a static shell completion script for subcommands, flags, and known option values. Once installed, pressing Tab auto-completes Copilot CLI commands in your terminal.
