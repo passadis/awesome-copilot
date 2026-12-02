@@ -575,6 +575,13 @@ The `/cd` command changes the working directory for the current session. Since v
 /cd ~/projects/my-other-repo
 ```
 
+In v1.0.119, Copilot CLI adds a few related session-management refinements:
+
+- **Change session directory tool**: enable it in `/settings` to let the agent move the session's tools to another existing directory mid-session, without reloading project configuration.
+- **Automatic session resume**: terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions when the terminal restarts.
+- **Prompt recall**: press Up to recall prompts you submitted and then canceled with Ctrl+C before they were sent.
+- **Scheduled prompts survive resume**: active `/every` and `/after` schedules set before the first message are restored when you resume a session with session sync off.
+
 This is useful when you have multiple backgrounded sessions each focused on a different project directory.
 
 The `/worktree` command (v1.0.61+, also aliased `/move`) creates a new git worktree and switches into it, moving any uncommitted changes along. This lets you start working on a parallel branch without leaving your current terminal session:
