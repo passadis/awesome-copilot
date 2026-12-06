@@ -3,7 +3,7 @@ title: 'Installing and Using Plugins'
 description: 'Learn how to find, install, and manage plugins that extend GitHub Copilot CLI with reusable agents, skills, hooks, and integrations.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-06
 relatedArticles:
   - ./building-custom-agents.md
   - ./creating-effective-skills.md
@@ -264,6 +264,10 @@ copilot --plugin-dir /path/to/my-plugin
 ```
 
 Plugins loaded this way appear in `/plugin list` under a separate **External Plugins** section, clearly distinguished from marketplace-installed plugins. This is useful for testing local plugins in development or loading private plugins that aren't published to any marketplace.
+
+### Installing from an HTTPS ZIP Archive
+
+*(v1.0.121+)* Marketplace plugins can also be installed from an HTTPS ZIP archive, with optional SHA-256 verification of the downloaded file. Plugins from auto-updating marketplaces now update in the same CLI session once you choose to trust and remember a new folder.
 
 ### Where Plugins Are Stored
 
