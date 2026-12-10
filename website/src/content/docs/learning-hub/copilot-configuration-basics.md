@@ -683,7 +683,9 @@ Use `/diagnose` when a session is behaving unexpectedly — it inspects session 
 
 **Inline image rendering** (v1.0.64+): The CLI can display images inline in the terminal when your terminal supports it. If an MCP tool, agent, or attachment returns an image, it is rendered directly in the conversation timeline rather than shown as a file path or URL. This works in terminals with image protocol support (such as iTerm2, Kitty, Wezterm, and tmux with appropriate configuration).
 
-**Voice dictation** *(v1.0.81+)*: Press **Ctrl+Space** to toggle voice dictation on or off, letting you speak a prompt instead of typing it.
+**Voice dictation** *(v1.0.81+)*: Press **Ctrl+Space** to toggle voice dictation on or off, letting you speak a prompt instead of typing it. As of v1.0.124, voice dictation can also answer free-text prompts when Copilot asks a question, and the `voice.language` setting tells it which language to expect instead of relying on automatic detection.
+
+**Per-platform sandbox filesystem rules** *(v1.0.124+)*: Set sandbox filesystem rules separately for Windows, Linux, and macOS with `sandbox.userPolicy.filesystem.platforms` in your CLI settings, so one shared settings file can carry OS-specific paths.
 
 **Worktree switch reliability (v1.0.82+)**: If you start typing a new message while `/worktree` or `/move` is preparing a worktree switch, that message is no longer dropped when the switch completes.
 
