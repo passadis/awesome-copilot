@@ -52,6 +52,7 @@ A custom MCP server can turn that scattered knowledge into a live catalog. Point
 Copilot CLI merges MCP configuration from several locations:
 
 - `~/.copilot/mcp-config.json` — user-level servers available in every session on your machine. This is where `/mcp add` and `copilot mcp add` write.
+- `.copilot/mcp-config.json` in a trusted workspace *(v1.0.129+)* — project-level servers loaded alongside the user-level file.
 - A `.mcp.json` file committed to the repo root — workspace servers shared with everyone who clones it. Workspace servers load only when the working directory is trusted.
 - A `.mcp.json` file inside a plugin — configuration that travels with the plugin, which is how you'll distribute the AssetTrack catalog's server entry later in this module.
 

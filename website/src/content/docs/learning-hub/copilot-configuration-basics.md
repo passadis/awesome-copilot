@@ -192,6 +192,10 @@ my-monorepo/
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
 
+### Project Skills in `.copilot/skills/`
+
+*(v1.0.129+)* In trusted workspaces, Copilot CLI also loads project skills from a `.copilot/skills/` folder in your repository, alongside `.github/skills/`. Likewise, project-level MCP servers can be declared in `.copilot/mcp-config.json`. Workspace-level files load only after you trust the folder.
+
 ### Personal Skills Directory
 
 In addition to repository-level skills, GitHub Copilot CLI supports **personal skills directories** at `~/.copilot/skills/` and `~/.agents/skills/`. Skills you place in either location are discovered automatically across all your projects, making them ideal for personal workflows and reusable utilities that are not project-specific.
