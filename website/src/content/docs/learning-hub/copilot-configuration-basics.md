@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-22
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -206,6 +206,8 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 ```
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
+
+*(v1.0.129+)* Copilot CLI also loads **project** skills from `.copilot/skills/` in trusted workspaces.
 
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
@@ -491,6 +493,14 @@ The settings dialog supports search — type to filter settings by name. Changes
 ```
 
 These flags mirror the **Repo** and **Repo (local)** scope tabs available in the `/settings` dashboard (v1.0.71+), making it easier to manage per-repository vs. user-global configuration without ambiguity. In v1.0.71+, the `/settings` dashboard also shows **Repo** and **Repo (local)** tabs alongside the existing user-level view, giving you a unified place to see which settings are applied at each layer.
+
+*(v1.0.129+)* To keep access to a folder outside your workspace for future sessions in the same repository, add `--save` to `/add-dir` (eligible permission prompts offer this too):
+
+```
+/add-dir ../shared-library --save   # save access for this repository
+/list-dirs                          # view saved folders
+/remove-dir ../shared-library       # revoke access
+```
 
 GitHub Copilot CLI has two commands for managing session state, with distinct behaviours:
 
@@ -836,6 +846,8 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+**Computer Use and MCP sandboxing** *(v1.0.129+)*: When MCP sandboxing is enabled, built-in Computer Use is disabled by default. To run it unsandboxed, opt in with the `sandbox.computerUseBypass` setting, also available through managed settings and the `/sandbox` dialog.
 
 **`allowDevToolAccess` sandbox setting** *(v1.0.78+ as `allowDevToolCaches`, renamed to `allowDevToolAccess` in v1.0.79 — breaking change)*: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access.
 
