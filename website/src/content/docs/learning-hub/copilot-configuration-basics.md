@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-26
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI v1.0.129+ also loads project skills from `.copilot/skills/` in trusted workspaces.
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -515,6 +515,16 @@ You can also name a session at startup with the `--name` flag, and resume it by 
 ```bash
 copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
+```
+
+*(v1.0.130 prerelease)* Use `copilot --resume-all` to reopen the local sessions you had loaded when you last quit in the current folder.
+
+**Saving folder access** *(v1.0.129+)*: `/add-dir` grants Copilot access to a directory outside your workspace. Add `--save` to keep that access for future sessions in the same repository:
+
+```
+/add-dir ../shared-lib --save   # save access for this repository
+/list-dirs                      # view saved folders
+/remove-dir ../shared-lib       # revoke access
 ```
 
 The `/session delete` command removes sessions you no longer need:

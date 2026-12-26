@@ -3,7 +3,7 @@ title: 'Getting Started with the GitHub Copilot app'
 description: 'Learn about the GitHub Copilot app, a desktop experience built for agent-native development. Understand its key features and who it''s for.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-02
+lastUpdated: 2026-12-26
 estimatedReadingTime: '8 minutes'
 tags:
   - copilot-app
@@ -91,6 +91,14 @@ For a hands-on guide to building canvases with `/create-canvas`, see [Working wi
 - Create, edit, or remove your own **personal skills** directly in the app, without hand-authoring a `SKILL.md` file
 
 This makes Customize a good starting point if you want to extend the app's capabilities but don't need the full `copilot plugin` CLI workflow described in [Installing and Using Plugins](../installing-and-using-plugins/).
+
+### MCP Apps, Browser Use, and Computer Use
+
+- **MCP Apps** *(enabled by default since v1.8.0)*: Connected MCP servers can show interactive app interfaces in conversations and the side panel.
+- **Browser Use** *(v1.7.0+, macOS and Windows)*: Sessions can control your signed-in Chrome or Edge. Enable it in Computer Use settings.
+- **Computer Use** *(Linux support added in v1.7.0)*: Available on supported Linux desktops (x64 and arm64).
+
+Because these features let agents act in your signed-in browser or on your desktop, review what a session is allowed to do before turning them on.
 
 ### Agent Merge
 
@@ -306,5 +314,10 @@ Enable Agent Merge to automate routine PR workflows:
 - **Set Up Your Repository**: [Copilot Configuration Basics](../copilot-configuration-basics/) — Add custom agents, skills, and instructions
 - **Understand Agent Skills**: [Creating Effective Skills](../creating-effective-skills/) — Build reusable task guidance
 - **Automate with Hooks**: [Automating with Hooks](../automating-with-hooks/) — Add guardrails to autonomous work
+
+## Further Reading
+
+- [GitHub Copilot app repository](https://github.com/github/app)
+- [GitHub Copilot app changelog](https://github.com/github/app/blob/main/changelog.md)
 
 ---
